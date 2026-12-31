@@ -4,6 +4,14 @@ Can short phrases reveal how a reviewer felt about a movie? This notebook learns
 
 [Open the notebook](experiment.ipynb) · [Dependencies](requirements.txt)
 
+## Current evaluation · December 31, 2026
+
+The saved **compact 40-dimensional, six-epoch TextCNN** reproduced **84.97% accuracy on 25,000 official test reviews** and **84.98% on 24,672 reviews** after filtering exact encoded-input development overlap, repeats and conflicting groups. Full-set scores use the matching PyTorch checkpoint. Its NumPy deployment matched within 1.1921e-7 probability on 200 checked reviews; the full test set was not rescored through NumPy.
+
+The reviews were previously evaluated. **The original 300-dimensional, 20-epoch experiment and GloVe variant remain incomplete**, and must not inherit results of the compact model.
+
+[Evaluation details and limitations](reports/current-evaluation/EVALUATION.md) · [Aggregate metrics](reports/current-evaluation/evaluation.json)
+
 ## How the experiment works
 
 - **Split first.** Reserve a stratified 20% of labeled training reviews for validation. Learn the 50,000 most common words from the remaining reviews. Padding uses index 0 and unseen words use index 1.
@@ -36,6 +44,6 @@ Run `python -m unittest -v test_imdb` from the repository root. The test execute
 
 ## Provenance and limits
 
-Adapted from the Kaggle notebooks by `omarmohamedfathy` ([`textcnn`](https://www.kaggle.com/code/omarmohamedfathy/textcnn)). Access to an original notebook may require permission. Data and trained weights stay local.
+Adapted from the Kaggle notebooks by `omarmohamedfathy` ([`textcnn`](https://www.kaggle.com/code/omarmohamedfathy/textcnn)). Access to an original notebook may require permission. Dataset files and trained weights are not distributed in this repository.
 
-**Verification.** A short CPU run with synthetic examples and reduced settings checked training, checkpoint restoration and evaluation using Python 3.12 and PyTorch 2.13. This check covers the code path only. Performance on the full dataset remains unverified.
+**Verification.** A short CPU run with synthetic examples and reduced settings checked training, checkpoint restoration and evaluation using Python 3.12 and PyTorch 2.13. This check covers the code path only. The compact deployed model has the separate inference evaluation linked above; full training and evaluation of the original 300-dimensional and GloVe configurations remain incomplete.

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "project": "imdb",
+  "evaluation_date": "2026-12-31",
+  "evaluation_scope": "Local evaluation of the saved AI Studio inference bundle",
+  "publication_scope": "Aggregate evidence only; no images, raw reviews, individual input identifiers or model weights",
+  "original_training_reproduced_in_this_batch": false,
+  "evidence_type": "fresh_full_checkpoint_evaluation_and_stratified_deployed_parity",
+  "architecture": "Compact 40-dimensional six-epoch TextCNN; not original 300-dimensional/GloVe experiment",
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "dataset": "Stanford ACL IMDb v1.0",
+  "source_archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "checkpoint_sha256": "5ee831886404f4a4b5088c0094ebd97fca95acab58e143d835618a22d4d001a6",
+  "deployed_export_sha256": "8471d69d381f45200cb240cad71fbd65868ad88338f28356f1229024bdad1f55",
+  "official_test": {
+    "n": 25000,
+    "accuracy": 0.84968,
+    "confusion": [
+      [
+        10676,
+        1824
+      ],
+      [
+        1934,
+        10566
+      ]
+    ]
+  },
+  "clean_test": {
+    "n": 24672,
+    "accuracy": 0.8497892347600519,
+    "confusion": [
+      [
+        10474,
+        1788
+      ],
+      [
+        1918,
+        10492
+      ]
+    ]
+  },
+  "removed_test_overlap": 123,
+  "removed_other": 205,
+  "clean_test_development_overlap": 0,
+  "deployed_cases": 200,
+  "seed": 20261231,
+  "max_probability_difference": 1.1920928955078125e-07,
+  "deployed_confusion": [
+    [
+      86,
+      14
+    ],
+    [
+      17,
+      83
+    ]
+  ],
+  "limitations": [
+    "Previously evaluated test set; reproduction rather than a new unseen benchmark.",
+    "Full-set metrics use the matching PyTorch checkpoint; deployed NumPy inference compared on 200 stratified cases.",
+    "Original 20-epoch 300-dimensional experiment and GloVe variant remain incomplete."
+  ]
+}
